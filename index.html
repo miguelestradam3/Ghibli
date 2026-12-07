@@ -177,6 +177,33 @@
                         </div>
 
                     </div>
+                    <div class="row g-3 align-items-center mt-1">
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <label class="visually-hidden" for="decadeFilter">Filter by release decade</label>
+                            <select id="decadeFilter" class="form-select bg-dark text-light border-secondary border-opacity-50" aria-label="Filter by release decade">
+                                <option value="">All decades</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <label class="visually-hidden" for="runtimeFilter">Filter by runtime</label>
+                            <select id="runtimeFilter" class="form-select bg-dark text-light border-secondary border-opacity-50" aria-label="Filter by runtime">
+                                <option value="">Any runtime</option>
+                                <option value="short">90 minutes or less</option>
+                                <option value="medium">91–120 minutes</option>
+                                <option value="long">Over 120 minutes</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <label class="visually-hidden" for="scoreFilter">Filter by Rotten Tomatoes score</label>
+                            <select id="scoreFilter" class="form-select bg-dark text-light border-secondary border-opacity-50" aria-label="Filter by Rotten Tomatoes score">
+                                <option value="">Any RT score</option>
+                                <option value="90">90% and above</option>
+                                <option value="80">80–89%</option>
+                                <option value="70">70–79%</option>
+                                <option value="below70">Below 70%</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Movies Responsive Grid -->

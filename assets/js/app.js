@@ -4,10 +4,16 @@ const moviesContainer = document.getElementById("movies");
 const searchInput = document.getElementById("searchInput");
 const directorFilter = document.getElementById("directorFilter");
 const sortFilter = document.getElementById("sortFilter");
+const decadeFilter = document.getElementById("decadeFilter");
+const runtimeFilter = document.getElementById("runtimeFilter");
+const scoreFilter = document.getElementById("scoreFilter");
 
 if (searchInput) searchInput.addEventListener("input", applyFilters);
 if (directorFilter) directorFilter.addEventListener("change", applyFilters);
 if (sortFilter) sortFilter.addEventListener("change", applyFilters);
+[decadeFilter, runtimeFilter, scoreFilter].forEach(filter => {
+    if (filter) filter.addEventListener("change", applyFilters);
+});
 
 const moviesPerPage = 8;
 let currentPage = 1;
@@ -46,6 +52,7 @@ async function getMovies() {
         filteredMovies = [...movies];
 
         populateDirectors();
+        populateDecades();
         moviesContainer.setAttribute("aria-busy", "false");
         displayMovies();
 
@@ -200,6 +207,24 @@ function populateDirectors() {
     });
 }
 
+function populateDecades() {
+    if (!decadeFilter) return;
+
+    const decades = [...new Set(movies
+        .map(movie => parseInt(movie.release_date, 10))
+        .filter(year => Number.isFinite(year))
+        .map(year => Math.floor(year / 10) * 10))]
+        .sort((a, b) => a - b);
+
+    decadeFilter.innerHTML = '<option value="">All decades</option>';
+    decades.forEach(decade => {
+        const option = document.createElement("option");
+        option.value = String(decade);
+        option.textContent = `${decade}s`;
+        decadeFilter.appendChild(option);
+    });
+}
+
 function createPagination() {
     const pagination = document.getElementById("pagination");
     if (!pagination) return;
@@ -266,6 +291,9 @@ function applyFilters() {
     const searchValue = (searchInput?.value || "").toLowerCase().trim();
     const directorValue = directorFilter?.value || "";
     const sortValue = sortFilter?.value || "";
+    const decadeValue = decadeFilter?.value || "";
+    const runtimeValue = runtimeFilter?.value || "";
+    const scoreValue = scoreFilter?.value || "";
 
     filteredMovies = movies.filter(movie => {
         const titleMatch = (movie.title || "").toLowerCase().includes(searchValue);
@@ -275,7 +303,26 @@ function applyFilters() {
 
         const matchesDirector = !directorValue || movie.director === directorValue;
 
-        return matchesSearch && matchesDirector;
+        const year = parseInt(movie.release_date, 10);
+        const matchesDecade = !decadeValue ||
+            (Number.isFinite(year) && Math.floor(year / 10) * 10 === Number(decadeValue));
+
+        const runtime = parseInt(movie.running_time, 10);
+        const matchesRuntime = !runtimeValue ||
+            (Number.isFinite(runtime) &&
+                ((runtimeValue === "short" && runtime <= 90) ||
+                 (runtimeValue === "medium" && runtime > 90 && runtime <= 120) ||
+                 (runtimeValue === "long" && runtime > 120)));
+
+        const score = parseInt(movie.rt_score, 10);
+        const matchesScore = !scoreValue ||
+            (Number.isFinite(score) &&
+                ((scoreValue === "90" && score >= 90) ||
+                 (scoreValue === "80" && score >= 80 && score < 90) ||
+                 (scoreValue === "70" && score >= 70 && score < 80) ||
+                 (scoreValue === "below70" && score < 70)));
+
+        return matchesSearch && matchesDirector && matchesDecade && matchesRuntime && matchesScore;
     });
 
     // Sorting
@@ -308,6 +355,9 @@ function resetFilters() {
     if (searchInput) searchInput.value = "";
     if (directorFilter) directorFilter.value = "";
     if (sortFilter) sortFilter.value = "";
+    if (decadeFilter) decadeFilter.value = "";
+    if (runtimeFilter) runtimeFilter.value = "";
+    if (scoreFilter) scoreFilter.value = "";
     applyFilters();
 }
 
