@@ -180,7 +180,22 @@
                 </div>
 
                 <!-- Movies Responsive Grid -->
-                <div id="movies" class="row g-4"></div>
+                <div id="movies" class="row g-4" aria-live="polite" aria-busy="true">
+                    <div class="col-12">
+                        <div class="ghibli-loader ghibli-loader-inline" role="status">
+                            <div class="ghibli-loader-art">
+                                <img src="assets/img/hero.webp" alt="" aria-hidden="true">
+                                <span class="loader-soot loader-soot-one"><i class="bi bi-asterisk"></i></span>
+                                <span class="loader-soot loader-soot-two"><i class="bi bi-asterisk"></i></span>
+                                <span class="loader-orbit"><i class="bi bi-stars"></i></span>
+                            </div>
+                            <p class="loader-eyebrow">A little movie magic</p>
+                            <h2>Finding your next film…</h2>
+                            <p class="loader-caption">Loading the Studio Ghibli collection.</p>
+                            <span class="visually-hidden">Loading movies</span>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- Pagination Controls -->
                 <div id="pagination" class="d-flex justify-content-center my-5"></div>
@@ -229,6 +244,24 @@
             </div>
         </section>
         <!-- /Contact Section -->
+
+        <!-- API Credits -->
+        <section class="section py-4" aria-labelledby="api-credits-title">
+            <div class="container">
+                <div class="mx-auto text-center p-4 p-md-5 rounded-4 border border-secondary border-opacity-25 bg-dark bg-opacity-25" style="max-width: 900px;">
+                    <p class="small text-accent text-uppercase fw-semibold mb-2" style="letter-spacing: .12em;">Data source</p>
+                    <h2 id="api-credits-title" class="h4 fw-bold mb-3">Made possible by the Studio Ghibli API</h2>
+                    <p class="text-secondary mb-3">
+                        Film data in this explorer is provided by the
+                        <a href="https://ghibliapi.dev/" target="_blank" rel="noopener noreferrer">Studio Ghibli API</a>.
+                    </p>
+                    <p class="text-secondary small mb-0">
+                        Some movie records in the API are incomplete and may not include every character, location, species, vehicle, or other detail. When a property has no items listed, the API may not have data for it.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- /API Credits -->
 
     </main>
 

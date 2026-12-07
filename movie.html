@@ -48,13 +48,18 @@
     <!-- Main Content -->
     <main class="main details-main">
         <div id="movie-details" class="container-fluid px-0">
-            <!-- Loading Spinner State -->
-            <div class="container py-5 text-center my-5">
-                <div class="spinner-border text-info" style="width: 3.5rem; height: 3.5rem;" role="status">
-                    <span class="visually-hidden">Loading movie details...</span>
+            <!-- Loading state, replaced by movie details when the API responds -->
+            <div class="ghibli-loader" role="status" aria-live="polite">
+                <div class="ghibli-loader-art">
+                    <img src="assets/img/hero.webp" alt="" aria-hidden="true">
+                    <span class="loader-soot loader-soot-one"><i class="bi bi-asterisk"></i></span>
+                    <span class="loader-soot loader-soot-two"><i class="bi bi-asterisk"></i></span>
+                    <span class="loader-orbit"><i class="bi bi-stars"></i></span>
                 </div>
-                <h4 class="mt-4 text-light fw-normal">Loading complete movie specifications...</h4>
-                <p class="text-secondary">Fetching characters, locations, species, and vehicles from the Studio Ghibli API</p>
+                <p class="loader-eyebrow">A little movie magic</p>
+                <h2>Wandering into the story…</h2>
+                <p class="loader-caption">Gathering the film, its characters, and the world around it.</p>
+                <span class="visually-hidden">Loading movie details</span>
             </div>
         </div>
     </main>

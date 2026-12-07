@@ -870,6 +870,136 @@ section,
   background-color: var(--background-color);
 }
 
+/* Ghibli-inspired loading scene shared by the catalogue and detail page */
+.ghibli-loader {
+  --loader-ink: #eaf5e9;
+  min-height: min(68vh, 660px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 3rem 1.25rem;
+  color: var(--loader-ink);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 58%, rgba(37, 83, 60, .25), transparent 55%),
+    #07100d;
+}
+
+.ghibli-loader-inline {
+  min-height: 430px;
+  border: 1px solid rgba(211, 232, 197, .12);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(ellipse at 50% 58%, rgba(37, 83, 60, .25), transparent 55%),
+    #07100d;
+}
+
+.ghibli-loader-art {
+  width: min(100%, 350px);
+  height: 190px;
+  position: relative;
+  margin-bottom: 1.8rem;
+  border-radius: 48% 48% 1rem 1rem;
+  overflow: hidden;
+  background: #17291f;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, .42), 0 0 38px rgba(152, 194, 126, .12);
+}
+
+.ghibli-loader-art::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgba(5, 14, 10, .7));
+}
+
+.ghibli-loader-art > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: loader-drift 9s ease-in-out infinite alternate;
+}
+
+.loader-soot,
+.loader-orbit {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.loader-soot {
+  width: 2.35rem;
+  height: 2.35rem;
+  color: #f0df9d;
+  background: rgba(12, 17, 14, .82);
+  box-shadow: 0 0 18px rgba(240, 223, 157, .18);
+  animation: soot-bob 2.2s ease-in-out infinite;
+}
+
+.loader-soot-one { left: 18%; bottom: 25%; }
+.loader-soot-two { right: 20%; top: 21%; animation-delay: -.8s; transform: scale(.72); }
+
+.loader-orbit {
+  width: 3.2rem;
+  height: 3.2rem;
+  left: calc(50% - 1.6rem);
+  top: calc(50% - 1.6rem);
+  color: #fff1bc;
+  font-size: 1.45rem;
+  text-shadow: 0 0 15px #fff1bc;
+  animation: loader-turn 7s linear infinite;
+}
+
+.loader-eyebrow {
+  margin: 0 0 .45rem;
+  color: #c3d9a9;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.ghibli-loader h2 {
+  margin: 0;
+  color: #f5f1dd;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  font-weight: 600;
+}
+
+.loader-caption {
+  margin: .65rem 0 0;
+  color: rgba(234, 245, 233, .68);
+  font-size: .95rem;
+}
+
+@keyframes loader-drift {
+  from { transform: scale(1.02) translateX(-1%); }
+  to { transform: scale(1.12) translateX(1%); }
+}
+
+@keyframes soot-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+
+@keyframes loader-turn {
+  0% { transform: rotate(0deg) translateY(-5px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateY(-5px) rotate(-360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ghibli-loader *,
+  .ghibli-loader *::before,
+  .ghibli-loader *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 .details-main {
   padding-top: 70px;
   margin-top: 0;

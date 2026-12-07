@@ -16,12 +16,21 @@ let filteredMovies = [];
 
 function showLoading() {
     if (!moviesContainer) return;
+    moviesContainer.setAttribute("aria-busy", "true");
     moviesContainer.innerHTML = `
-        <div class="col-12 text-center my-5 py-4">
-            <div class="spinner-border text-info" style="width: 3rem; height: 3rem;" role="status">
-                <span class="visually-hidden">Loading...</span>
+        <div class="col-12">
+            <div class="ghibli-loader ghibli-loader-inline" role="status" aria-live="polite">
+                <div class="ghibli-loader-art">
+                    <img src="assets/img/hero.webp" alt="" aria-hidden="true">
+                    <span class="loader-soot loader-soot-one"><i class="bi bi-asterisk"></i></span>
+                    <span class="loader-soot loader-soot-two"><i class="bi bi-asterisk"></i></span>
+                    <span class="loader-orbit"><i class="bi bi-stars"></i></span>
+                </div>
+                <p class="loader-eyebrow">A little movie magic</p>
+                <h2>Finding your next film…</h2>
+                <p class="loader-caption">Loading the Studio Ghibli collection.</p>
+                <span class="visually-hidden">Loading movies</span>
             </div>
-            <p class="mt-3 text-light fs-5">Loading Studio Ghibli movies...</p>
         </div>
     `;
 }
@@ -37,10 +46,12 @@ async function getMovies() {
         filteredMovies = [...movies];
 
         populateDirectors();
+        moviesContainer.setAttribute("aria-busy", "false");
         displayMovies();
 
     } catch (error) {
         if (!moviesContainer) return;
+        moviesContainer.setAttribute("aria-busy", "false");
         moviesContainer.innerHTML = `
             <div class="col-12">
                 <div class="alert alert-danger text-center p-4 rounded-3 shadow-sm">
@@ -163,7 +174,7 @@ function createMovieCard(movie) {
                     <div class="mt-auto pt-2">
                         <button class="btn btn-accent w-100 rounded-pill py-2 d-flex align-items-center justify-content-center gap-2"
                                 onclick="event.stopPropagation(); goToDetails('${movie.id}')">
-                            <span>View Full Specs</span>
+                            <span>Movie details</span>
                             <i class="bi bi-arrow-right"></i>
                         </button>
                     </div>
